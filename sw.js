@@ -1,4 +1,4 @@
-const VERSION = '0.4.0';
+const VERSION = '0.4.1';
 const SCOPE = self.registration.scope;
 const PREFIX = 'diveiigame-shell::' + SCOPE + '::';
 const SHELL = PREFIX + VERSION;
@@ -6,7 +6,7 @@ const ICONS = 'diveiigame-icons::' + SCOPE;
 const url = path => new URL(path, SCOPE).href;
 const HOME = url('index.html');
 const FILES = ['index.html', 'manifest.webmanifest', 'version.json', 'assets/logo.png', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png'].map(url);
-const GAME_ICONS = new Set(['pinball/icon-192.png','solitaire/icon.png','book-sort/icon.png','-/icon.png'].map(p => new URL(p, 'https://skmrgame7-a11y.github.io/').href));
+const GAME_ICONS = new Set(['infinity-incremental/icon-192.png','pinball/icon-192.png','solitaire/icon.png','book-sort/icon.png','-/icon.png'].map(p => new URL(p, 'https://skmrgame7-a11y.github.io/').href));
 function storePage(value) {
   if (!value) return false;
   const u = new URL(value);
