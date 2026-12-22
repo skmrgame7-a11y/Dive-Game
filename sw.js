@@ -1,4 +1,4 @@
-const VERSION = '0.4.1';
+const VERSION = '0.4.2';
 const SCOPE = self.registration.scope;
 const PREFIX = 'diveiigame-shell::' + SCOPE + '::';
 const SHELL = PREFIX + VERSION;
@@ -6,7 +6,7 @@ const ICONS = 'diveiigame-icons::' + SCOPE;
 const url = path => new URL(path, SCOPE).href;
 const HOME = url('index.html');
 const FILES = ['index.html', 'manifest.webmanifest', 'version.json', 'assets/logo.png', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png'].map(url);
-const GAME_ICONS = new Set(['infinity-incremental/icon-192.png','pinball/icon-192.png','solitaire/icon.png','book-sort/icon.png','-/icon.png'].map(p => new URL(p, 'https://skmrgame7-a11y.github.io/').href));
+const GAME_ICONS = new Set(['infinity-incremental/icon-192.png','pinball/icon-192.png','solitaire/icon.png','book-sort/icon.png','sudoku/icon.png','solitaire-frontier/icon-192.png'].map(p => new URL(p, 'https://skmrgame7-a11y.github.io/').href));
 function storePage(value) {
   if (!value) return false;
   const u = new URL(value);
@@ -22,7 +22,7 @@ self.addEventListener('install', event => {
         if (!response.ok) throw new Error('Missing '+address);
         if (address === HOME && !(await response.clone().text()).includes('name="diveiigame-version" content="'+VERSION+'"')) throw new Error('HTML release mismatch');
         if (address === url('version.json') && (await response.clone().json()).version !== VERSION) throw new Error('Version mismatch');
-        return [address,response];
+        await response.clone().arrayBuffer(); return [address,response];
       }));
       await Promise.all(entries.map(([address,response])=>cache.put(address,response)));
     } catch (error) { await caches.delete(SHELL); throw error; }
